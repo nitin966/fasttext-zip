@@ -1,0 +1,9 @@
+dataset	full_size	full	64KiB	32KiB	16KiB
+ag_news	65M	92.1	91.4	90.6	89.1
+amazon_review_full	108M	60.0	58.8	56.0	52.9
+amazon_review_polarity	113M	94.5	93.3	92.1	89.3
+dbpedia	87M	98.4	98.2	98.1	97.4
+sogou_news	73M	96.4	96.4	96.3	95.5
+yahoo_answers	122M	72.1	70.0	69.0	69.2
+yelp_review_full	78M	63.8	63.2	62.4	58.7
+yelp_review_polarity	77M	95.7	95.3	94.9	93.2

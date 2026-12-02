@@ -1,0 +1,16 @@
+yelp_review_full acc=0.64
+yahoo_answers acc=0.724
+yelp_review_polarity acc=0.956
+sogou_news acc=0.963
+ag_news acc=0.92
+amazon_review_full acc=0.6
+dbpedia acc=0.984
+amazon_review_polarity acc=0.945
+ag_news	0.92	36840673	95815
+amazon_review_full	0.6	104521185	1402676
+amazon_review_polarity	0.945	113073366	1566404
+dbpedia	0.984	73053470	803551
+sogou_news	0.963	50489735	369467
+yahoo_answers	0.724	134326295	1902909
+yelp_review_full	0.64	59133984	519824
+yelp_review_polarity	0.956	56152185	464401

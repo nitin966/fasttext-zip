@@ -1,0 +1,181 @@
+diff --git a/src/args.cc b/src/args.cc
+index 5f65f66..c293ae8 100644
+--- a/src/args.cc
++++ b/src/args.cc
+@@ -43,6 +43,7 @@ Args::Args() {
+ 
+   qout = false;
+   retrain = false;
++  retrainOut = false;
+   qnorm = false;
+   cutoff = 0;
+   dsub = 2;
+@@ -195,6 +196,9 @@ void Args::parseArgs(const std::vector<std::string>& args) {
+       } else if (args[ai] == "-retrain") {
+         retrain = true;
+         ai--;
++      } else if (args[ai] == "-retrainOut") {
++        retrainOut = true;
++        ai--;
+       } else if (args[ai] == "-qout") {
+         qout = true;
+         ai--;
+@@ -316,6 +320,8 @@ void Args::printQuantizationHelp() {
+       << "  -retrain            whether embeddings are finetuned if a cutoff "
+          "is applied ["
+       << boolToString(retrain) << "]\n"
++      << "  -retrainOut         bottom-up PQ: retrain the output matrix with the quantized input frozen ["
++      << boolToString(retrainOut) << "]\n"
+       << "  -qnorm              whether the norm is quantized separately ["
+       << boolToString(qnorm) << "]\n"
+       << "  -qout               whether the classifier is quantized ["
+diff --git a/src/args.h b/src/args.h
+index 3e04d6c..2d550be 100644
+--- a/src/args.h
++++ b/src/args.h
+@@ -62,6 +62,7 @@ class Args {
+ 
+   bool qout;
+   bool retrain;
++  bool retrainOut;
+   bool qnorm;
+   size_t cutoff;
+   size_t dsub;
+diff --git a/src/fasttext.cc b/src/fasttext.cc
+index 99d173e..0288279 100644
+--- a/src/fasttext.cc
++++ b/src/fasttext.cc
+@@ -358,6 +358,19 @@ void FastText::quantize(const Args& qargs, const TrainCallback& callback) {
+   input_ = std::make_shared<QuantMatrix>(
+       std::move(*(input.get())), qargs.dsub, qargs.qnorm);
+ 
++  if (qargs.retrainOut) {
++    // Bottom-up PQ (FastText.zip, Sec. 3.2): freeze the quantized input
++    // matrix and retrain the output matrix on top of it.
++    args_->epoch = qargs.epoch;
++    args_->lr = qargs.lr;
++    args_->thread = qargs.thread;
++    args_->verbose = qargs.verbose;
++    auto rloss = createLoss(output_);
++    model_ = std::make_shared<Model>(input_, output, rloss, normalizeGradient);
++    model_->freezeInput_ = true;
++    startThreads(callback);
++  }
++
+   if (args_->qout) {
+     output_ = std::make_shared<QuantMatrix>(
+         std::move(*(output.get())), 2, qargs.qnorm);
+diff --git a/src/main.cc b/src/main.cc
+index 7e039d0..5624638 100644
+--- a/src/main.cc
++++ b/src/main.cc
+@@ -419,6 +419,68 @@ void dump(const std::vector<std::string>& args) {
+   }
+ }
+ 
++
++// ---- FastText.zip reproduction helpers -------------------------------------
++// export <model.bin> <prefix>: raw float32 input/output matrices + vocabulary.
++void exportModel(const std::vector<std::string>& args) {
++  if (args.size() != 4) {
++    std::cerr << "usage: fasttext export <model.bin> <prefix>" << std::endl;
++    exit(EXIT_FAILURE);
++  }
++  FastText fasttext;
++  fasttext.loadModel(args[2]);
++  if (fasttext.isQuant()) {
++    std::cerr << "export needs a non-quantized model" << std::endl;
++    exit(EXIT_FAILURE);
++  }
++  const std::string prefix = args[3];
++  auto in = fasttext.getInputMatrix();
++  auto out = fasttext.getOutputMatrix();
++  std::ofstream fi(prefix + ".input.f32", std::ios::binary);
++  fi.write((const char*)in->data(), sizeof(real) * in->size(0) * in->size(1));
++  std::ofstream fo(prefix + ".output.f32", std::ios::binary);
++  fo.write((const char*)out->data(), sizeof(real) * out->size(0) * out->size(1));
++  auto dict = fasttext.getDictionary();
++  auto a = fasttext.getArgs();
++  std::ofstream fm(prefix + ".meta.tsv");
++  fm << "rows\t" << in->size(0) << "\ndim\t" << in->size(1) << "\nnwords\t"
++     << dict->nwords() << "\nnlabels\t" << dict->nlabels() << "\nbucket\t"
++     << a.bucket << "\nwordNgrams\t" << a.wordNgrams << "\n";
++  std::ofstream fv(prefix + ".vocab.tsv");
++  auto wc = dict->getCounts(entry_type::word);
++  for (int32_t i = 0; i < dict->nwords(); i++) {
++    fv << "w\t" << dict->getWord(i) << "\t" << wc[i] << "\n";
++  }
++  auto lc = dict->getCounts(entry_type::label);
++  for (int32_t i = 0; i < dict->nlabels(); i++) {
++    fv << "l\t" << dict->getLabel(i) << "\t" << lc[i] << "\n";
++  }
++}
++
++// ids <model.bin> <text> <out.i32>: per line, int32 ntokens, nlabels, labels, nids, ids
++// (word ids + hashed word n-gram ids exactly as used by the model).
++void exportIds(const std::vector<std::string>& args) {
++  if (args.size() != 5) {
++    std::cerr << "usage: fasttext ids <model.bin> <text> <out.i32>" << std::endl;
++    exit(EXIT_FAILURE);
++  }
++  FastText fasttext;
++  fasttext.loadModel(args[2]);
++  auto dict = fasttext.getDictionary();
++  std::ifstream ifs(args[3]);
++  std::ofstream ofs(args[4], std::ios::binary);
++  std::vector<int32_t> line, labels;
++  while (ifs.peek() != EOF) {
++    int32_t ntok = dict->getLine(ifs, line, labels);
++    int32_t nl = labels.size(), nw = line.size();
++    ofs.write((const char*)&ntok, sizeof(int32_t));
++    ofs.write((const char*)&nl, sizeof(int32_t));
++    ofs.write((const char*)labels.data(), sizeof(int32_t) * nl);
++    ofs.write((const char*)&nw, sizeof(int32_t));
++    ofs.write((const char*)line.data(), sizeof(int32_t) * nw);
++  }
++}
++
+ int main(int argc, char** argv) {
+   std::vector<std::string> args(argv, argv + argc);
+   if (args.size() < 2) {
+@@ -444,6 +506,10 @@ int main(int argc, char** argv) {
+     analogies(args);
+   } else if (command == "predict" || command == "predict-prob") {
+     predict(args);
++  } else if (command == "export") {
++    exportModel(args);
++  } else if (command == "ids") {
++    exportIds(args);
+   } else if (command == "dump") {
+     dump(args);
+   } else {
+diff --git a/src/model.cc b/src/model.cc
+index 44a43c7..52c6fbd 100644
+--- a/src/model.cc
++++ b/src/model.cc
+@@ -81,6 +81,9 @@ void Model::update(
+   if (normalizeGradient_) {
+     grad.mul(1.0 / input.size());
+   }
++  if (freezeInput_) {
++    return;
++  }
+   for (auto it = input.cbegin(); it != input.cend(); ++it) {
+     wi_->addVectorToRow(grad, *it, 1.0);
+   }
+diff --git a/src/model.h b/src/model.h
+index 65987d6..73ca613 100644
+--- a/src/model.h
++++ b/src/model.h
+@@ -29,6 +29,11 @@ class Model {
+   std::shared_ptr<Loss> loss_;
+   bool normalizeGradient_;
+ 
++ public:
++  bool freezeInput_ = false;
++
++ private:
++
+  public:
+   Model(
+       std::shared_ptr<Matrix> wi,

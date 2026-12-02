@@ -1,0 +1,8 @@
+done ag_news:   120000 train,     7600 test
+done dbpedia:   560000 train,    70000 test
+done yelp_review_polarity:   560000 train,    38000 test
+done yahoo_answers:  1400000 train,    60000 test
+done amazon_review_full:  3000000 train,   650000 test
+done amazon_review_polarity:  3600000 train,   400000 test
+done yelp_review_full:   650000 train,    50000 test
+done sogou_news:   450000 train,    60000 test

@@ -1,0 +1,55 @@
+dataset	k	cutoff	prune	retrain	finetune	acc	size	rows	test_coverage
+amazon_review_polarity	8	0		0	0	0.9444725	23106898	2566402	1.0
+amazon_review_polarity	8	0		1	0	0.9445025	23106898	2566402	1.0
+amazon_review_polarity	8	200000	cover	0	0	0.94341	2609280	200000	1.0
+amazon_review_polarity	8	200000	cover	1	0	0.9435475	2609280	200000	1.0
+amazon_review_polarity	8	200000	cover	0	1	0.94408	2609280	200000	1.0
+amazon_review_polarity	8	200000	cover	1	1	0.94408	2609280	200000	1.0
+amazon_review_polarity	8	100000	cover	0	0	0.9428375	1309280	100000	1.0
+amazon_review_polarity	8	100000	cover	1	0	0.94286	1309280	100000	1.0
+amazon_review_polarity	8	100000	cover	0	1	0.94358	1309280	100000	1.0
+amazon_review_polarity	8	100000	cover	1	1	0.9435875	1309280	100000	1.0
+amazon_review_polarity	8	50000	cover	0	0	0.940575	659280	50000	1.0
+amazon_review_polarity	8	50000	cover	1	0	0.9408775	659280	50000	1.0
+amazon_review_polarity	8	50000	cover	0	1	0.942485	659280	50000	1.0
+amazon_review_polarity	8	50000	cover	1	1	0.942505	659280	50000	1.0
+amazon_review_polarity	8	10000	cover	0	0	0.9236325	139280	10000	1.0
+amazon_review_polarity	8	10000	cover	1	0	0.927555	139280	10000	1.0
+amazon_review_polarity	8	10000	cover	0	1	0.9317725	139280	10000	1.0
+amazon_review_polarity	8	10000	cover	1	1	0.9317875	139280	10000	1.0
+amazon_review_polarity	4	0		0	0	0.9444725	12841290	2566402	1.0
+amazon_review_polarity	4	0		1	0	0.9444875	12841290	2566402	1.0
+amazon_review_polarity	4	200000	cover	0	0	0.9434575	1809280	200000	1.0
+amazon_review_polarity	4	200000	cover	1	0	0.943525	1809280	200000	1.0
+amazon_review_polarity	4	200000	cover	0	1	0.9440125	1809280	200000	1.0
+amazon_review_polarity	4	200000	cover	1	1	0.94401	1809280	200000	1.0
+amazon_review_polarity	4	100000	cover	0	0	0.9425425	909280	100000	1.0
+amazon_review_polarity	4	100000	cover	1	0	0.942855	909280	100000	1.0
+amazon_review_polarity	4	100000	cover	0	1	0.9435	909280	100000	1.0
+amazon_review_polarity	4	100000	cover	1	1	0.9435275	909280	100000	1.0
+amazon_review_polarity	4	50000	cover	0	0	0.9393525	459280	50000	1.0
+amazon_review_polarity	4	50000	cover	1	0	0.940895	459280	50000	1.0
+amazon_review_polarity	4	50000	cover	0	1	0.94242	459280	50000	1.0
+amazon_review_polarity	4	50000	cover	1	1	0.9424675	459280	50000	1.0
+amazon_review_polarity	4	10000	cover	0	0	0.925035	99280	10000	1.0
+amazon_review_polarity	4	10000	cover	1	0	0.927515	99280	10000	1.0
+amazon_review_polarity	4	10000	cover	0	1	0.9317625	99280	10000	1.0
+amazon_review_polarity	4	10000	cover	1	1	0.9317475	99280	10000	1.0
+amazon_review_polarity	2	0		0	0	0.943715	7708486	2566402	1.0
+amazon_review_polarity	2	0		1	0	0.944365	7708486	2566402	1.0
+amazon_review_polarity	2	200000	cover	0	0	0.9434825	1409280	200000	1.0
+amazon_review_polarity	2	200000	cover	1	0	0.9434925	1409280	200000	1.0
+amazon_review_polarity	2	200000	cover	0	1	0.943125	1409280	200000	1.0
+amazon_review_polarity	2	200000	cover	1	1	0.9438675	1409280	200000	1.0
+amazon_review_polarity	2	100000	cover	0	0	0.9401325	709280	100000	1.0
+amazon_review_polarity	2	100000	cover	1	0	0.942655	709280	100000	1.0
+amazon_review_polarity	2	100000	cover	0	1	0.94284	709280	100000	1.0
+amazon_review_polarity	2	100000	cover	1	1	0.94323	709280	100000	1.0
+amazon_review_polarity	2	50000	cover	0	0	0.935825	359280	50000	1.0
+amazon_review_polarity	2	50000	cover	1	0	0.9398175	359280	50000	1.0
+amazon_review_polarity	2	50000	cover	0	1	0.9422375	359280	50000	1.0
+amazon_review_polarity	2	50000	cover	1	1	0.94237	359280	50000	1.0
+amazon_review_polarity	2	10000	cover	0	0	0.92455	79280	10000	1.0
+amazon_review_polarity	2	10000	cover	1	0	0.9275675	79280	10000	1.0
+amazon_review_polarity	2	10000	cover	0	1	0.9317525	79280	10000	1.0
+amazon_review_polarity	2	10000	cover	1	1	0.9317425	79280	10000	1.0

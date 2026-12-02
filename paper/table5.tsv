@@ -1,0 +1,161 @@
+method	k	norm	dataset	acc	size
+full		0	ag_news	92.1	36M
+full		0	amazon_review_full	59.8	97M
+full		0	amazon_review_polarity	94.5	104M
+full		0	dbpedia	98.4	67M
+full		0	sogou_news	96.3	47M
+full		0	yahoo_answers	72	120M
+full		0	yelp_review_full	63.7	56M
+full		0	yelp_review_polarity	95.7	53M
+full,nodict		0	ag_news	92.1	34M
+full,nodict		0	amazon_review_full	59.9	78M
+full,nodict		0	amazon_review_polarity	94.5	83M
+full,nodict		0	dbpedia	98.4	56M
+full,nodict		0	sogou_news	96.3	42M
+full,nodict		0	yahoo_answers	72.2	91M
+full,nodict		0	yelp_review_full	63.6	48M
+full,nodict		0	yelp_review_polarity	95.6	46M
+lsh	8	0	ag_news	88.7	8.5M
+lsh	8	0	amazon_review_full	51.3	20M
+lsh	8	0	amazon_review_polarity	90.3	21M
+lsh	8	0	dbpedia	92.7	14M
+lsh	8	0	sogou_news	94.2	11M
+lsh	8	0	yahoo_answers	54.8	23M
+lsh	8	0	yelp_review_full	56.7	12M
+lsh	8	0	yelp_review_polarity	92.2	12M
+pq	8	0	ag_news	91.7	8.5M
+pq	8	0	amazon_review_full	59.3	20M
+pq	8	0	amazon_review_polarity	94.4	21M
+pq	8	0	dbpedia	97.4	14M
+pq	8	0	sogou_news	96.1	11M
+pq	8	0	yahoo_answers	71.3	23M
+pq	8	0	yelp_review_full	62.8	12M
+pq	8	0	yelp_review_polarity	95.4	12M
+opq	8	0	ag_news	91.9	8.5M
+opq	8	0	amazon_review_full	59.3	20M
+opq	8	0	amazon_review_polarity	94.4	21M
+opq	8	0	dbpedia	96.9	14M
+opq	8	0	sogou_news	95.8	11M
+opq	8	0	yahoo_answers	71.4	23M
+opq	8	0	yelp_review_full	62.5	12M
+opq	8	0	yelp_review_polarity	95.4	12M
+lsh	8	1	ag_news	91.9	9.5M
+lsh	8	1	amazon_review_full	59.4	22M
+lsh	8	1	amazon_review_polarity	94.5	24M
+lsh	8	1	dbpedia	97.8	16M
+lsh	8	1	sogou_news	96.2	12M
+lsh	8	1	yahoo_answers	71.6	26M
+lsh	8	1	yelp_review_full	63.4	14M
+lsh	8	1	yelp_review_polarity	95.6	13M
+pq	8	1	ag_news	92.0	9.5M
+pq	8	1	amazon_review_full	59.8	22M
+pq	8	1	amazon_review_polarity	94.5	24M
+pq	8	1	dbpedia	98.4	16M
+pq	8	1	sogou_news	96.3	12M
+pq	8	1	yahoo_answers	72.1	26M
+pq	8	1	yelp_review_full	63.7	14M
+pq	8	1	yelp_review_polarity	95.6	13M
+opq	8	1	ag_news	92.1	9.5M
+opq	8	1	amazon_review_full	59.9	22M
+opq	8	1	amazon_review_polarity	94.5	24M
+opq	8	1	dbpedia	98.4	16M
+opq	8	1	sogou_news	96.3	12M
+opq	8	1	yahoo_answers	72.2	26M
+opq	8	1	yelp_review_full	63.6	14M
+opq	8	1	yelp_review_polarity	95.6	13M
+lsh	4	0	ag_news	88.3	4.3M
+lsh	4	0	amazon_review_full	50.5	9.7M
+lsh	4	0	amazon_review_polarity	88.9	11M
+lsh	4	0	dbpedia	91.6	7.0M
+lsh	4	0	sogou_news	94.3	5.3M
+lsh	4	0	yahoo_answers	54.6	12M
+lsh	4	0	yelp_review_full	56.5	6.0M
+lsh	4	0	yelp_review_polarity	92.9	5.7M
+pq	4	0	ag_news	91.6	4.3M
+pq	4	0	amazon_review_full	59.2	9.7M
+pq	4	0	amazon_review_polarity	94.4	11M
+pq	4	0	dbpedia	96.3	7.0M
+pq	4	0	sogou_news	96.1	5.3M
+pq	4	0	yahoo_answers	71.0	12M
+pq	4	0	yelp_review_full	62.2	6.0M
+pq	4	0	yelp_review_polarity	95.4	5.7M
+opq	4	0	ag_news	91.7	4.3M
+opq	4	0	amazon_review_full	59.0	9.7M
+opq	4	0	amazon_review_polarity	94.4	11M
+opq	4	0	dbpedia	96.9	7.0M
+opq	4	0	sogou_news	95.6	5.3M
+opq	4	0	yahoo_answers	71.2	12M
+opq	4	0	yelp_review_full	62.6	6.0M
+opq	4	0	yelp_review_polarity	95.4	5.7M
+lsh	4	1	ag_news	92.1	5.3M
+lsh	4	1	amazon_review_full	59.2	13M
+lsh	4	1	amazon_review_polarity	94.4	13M
+lsh	4	1	dbpedia	97.7	8.8M
+lsh	4	1	sogou_news	96.2	6.6M
+lsh	4	1	yahoo_answers	71.1	15M
+lsh	4	1	yelp_review_full	63.1	7.4M
+lsh	4	1	yelp_review_polarity	95.5	7.2M
+pq	4	1	ag_news	92.1	5.3M
+pq	4	1	amazon_review_full	59.8	13M
+pq	4	1	amazon_review_polarity	94.5	13M
+pq	4	1	dbpedia	98.4	8.8M
+pq	4	1	sogou_news	96.3	6.6M
+pq	4	1	yahoo_answers	72.0	15M
+pq	4	1	yelp_review_full	63.6	7.5M
+pq	4	1	yelp_review_polarity	95.6	7.2M
+opq	4	1	ag_news	92.2	5.3M
+opq	4	1	amazon_review_full	59.8	13M
+opq	4	1	amazon_review_polarity	94.5	13M
+opq	4	1	dbpedia	98.3	8.8M
+opq	4	1	sogou_news	96.3	6.6M
+opq	4	1	yahoo_answers	72.1	15M
+opq	4	1	yelp_review_full	63.7	7.5M
+opq	4	1	yelp_review_polarity	95.6	7.2M
+lsh	2	0	ag_news	87.7	2.2M
+lsh	2	0	amazon_review_full	50.1	4.9M
+lsh	2	0	amazon_review_polarity	88.9	5.2M
+lsh	2	0	dbpedia	90.6	3.5M
+lsh	2	0	sogou_news	93.9	2.7M
+lsh	2	0	yahoo_answers	51.4	5.7M
+lsh	2	0	yelp_review_full	56.6	3.0M
+lsh	2	0	yelp_review_polarity	91.3	2.9M
+pq	2	0	ag_news	91.1	2.2M
+pq	2	0	amazon_review_full	58.7	4.9M
+pq	2	0	amazon_review_polarity	94.4	5.2M
+pq	2	0	dbpedia	87.1	3.6M
+pq	2	0	sogou_news	95.3	2.7M
+pq	2	0	yahoo_answers	69.5	5.7M
+pq	2	0	yelp_review_full	62.1	3.0M
+pq	2	0	yelp_review_polarity	95.4	2.9M
+opq	2	0	ag_news	91.4	2.2M
+opq	2	0	amazon_review_full	58.2	4.9M
+opq	2	0	amazon_review_polarity	94.3	5.2M
+opq	2	0	dbpedia	91.6	3.6M
+opq	2	0	sogou_news	94.2	2.7M
+opq	2	0	yahoo_answers	69.6	5.7M
+opq	2	0	yelp_review_full	62.1	3.0M
+opq	2	0	yelp_review_polarity	95.4	2.9M
+lsh	2	1	ag_news	91.8	3.2M
+lsh	2	1	amazon_review_full	58.6	7.3M
+lsh	2	1	amazon_review_polarity	94.3	7.8M
+lsh	2	1	dbpedia	97.1	5.3M
+lsh	2	1	sogou_news	96.1	4.0M
+lsh	2	1	yahoo_answers	69.7	8.6M
+lsh	2	1	yelp_review_full	62.7	4.5M
+lsh	2	1	yelp_review_polarity	95.5	4.3M
+pq	2	1	ag_news	91.9	3.2M
+pq	2	1	amazon_review_full	59.6	7.3M
+pq	2	1	amazon_review_polarity	94.5	7.8M
+pq	2	1	dbpedia	98.1	5.3M
+pq	2	1	sogou_news	96.3	4.0M
+pq	2	1	yahoo_answers	71.3	8.6M
+pq	2	1	yelp_review_full	63.4	4.5M
+pq	2	1	yelp_review_polarity	95.6	4.3M
+opq	2	1	ag_news	92.1	3.2M
+opq	2	1	amazon_review_full	59.5	7.3M
+opq	2	1	amazon_review_polarity	94.5	7.8M
+opq	2	1	dbpedia	98.1	5.3M
+opq	2	1	sogou_news	96.2	4.0M
+opq	2	1	yahoo_answers	71.5	8.6M
+opq	2	1	yelp_review_full	63.4	4.5M
+opq	2	1	yelp_review_polarity	95.6	4.3M

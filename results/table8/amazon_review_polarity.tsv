@@ -1,0 +1,17 @@
+dataset	cutoff	bloom	retrain	finetune	acc	size	rows
+amazon_review_polarity	200000	False	1	0	0.9434925	1409280	200000
+amazon_review_polarity	200000	False	1	1	0.9438675	1409280	200000
+amazon_review_polarity	200000	True	1	0	0.92646	859280	200000
+amazon_review_polarity	200000	True	1	1	0.9409175	859280	200000
+amazon_review_polarity	100000	False	1	0	0.942655	709280	100000
+amazon_review_polarity	100000	False	1	1	0.94323	709280	100000
+amazon_review_polarity	100000	True	1	0	0.912025	434280	100000
+amazon_review_polarity	100000	True	1	1	0.93853	434280	100000
+amazon_review_polarity	50000	False	1	0	0.9398175	359280	50000
+amazon_review_polarity	50000	False	1	1	0.94237	359280	50000
+amazon_review_polarity	50000	True	1	0	0.848935	221780	50000
+amazon_review_polarity	50000	True	1	1	0.935255	221780	50000
+amazon_review_polarity	10000	False	1	0	0.9275675	79280	10000
+amazon_review_polarity	10000	False	1	1	0.9317425	79280	10000
+amazon_review_polarity	10000	True	1	0	0.7918575	51780	10000
+amazon_review_polarity	10000	True	1	1	0.918725	51780	10000

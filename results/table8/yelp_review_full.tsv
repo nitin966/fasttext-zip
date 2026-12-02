@@ -1,0 +1,17 @@
+dataset	cutoff	bloom	retrain	finetune	acc	size	rows
+yelp_review_full	200000	False	1	0	0.63712	1409376	200000
+yelp_review_full	200000	False	1	1	0.636	1409376	200000
+yelp_review_full	200000	True	1	0	0.62684	859376	200000
+yelp_review_full	200000	True	1	1	0.63464	859376	200000
+yelp_review_full	100000	False	1	0	0.63766	709376	100000
+yelp_review_full	100000	False	1	1	0.63674	709376	100000
+yelp_review_full	100000	True	1	0	0.61656	434376	100000
+yelp_review_full	100000	True	1	1	0.63272	434376	100000
+yelp_review_full	50000	False	1	0	0.63668	359376	50000
+yelp_review_full	50000	False	1	1	0.63888	359376	50000
+yelp_review_full	50000	True	1	0	0.6038	221876	50000
+yelp_review_full	50000	True	1	1	0.63132	221876	50000
+yelp_review_full	10000	False	1	0	0.62762	79376	10000
+yelp_review_full	10000	False	1	1	0.63476	79376	10000
+yelp_review_full	10000	True	1	0	0.56534	51876	10000
+yelp_review_full	10000	True	1	1	0.61724	51876	10000

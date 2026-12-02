@@ -1,0 +1,55 @@
+dataset	k	cutoff	prune	retrain	finetune	acc	size	rows	test_coverage
+yelp_review_full	8	0		0	0	0.6396	13687747	1519819	1.0
+yelp_review_full	8	0		1	0	0.63864	13687747	1519819	1.0
+yelp_review_full	8	200000	cover	0	0	0.63974	2609376	200000	1.0
+yelp_review_full	8	200000	cover	1	0	0.63828	2609376	200000	1.0
+yelp_review_full	8	200000	cover	0	1	0.63886	2609376	200000	1.0
+yelp_review_full	8	200000	cover	1	1	0.63788	2609376	200000	1.0
+yelp_review_full	8	100000	cover	0	0	0.63912	1309376	100000	1.0
+yelp_review_full	8	100000	cover	1	0	0.63798	1309376	100000	1.0
+yelp_review_full	8	100000	cover	0	1	0.63904	1309376	100000	1.0
+yelp_review_full	8	100000	cover	1	1	0.6383	1309376	100000	1.0
+yelp_review_full	8	50000	cover	0	0	0.6375	659376	50000	1.0
+yelp_review_full	8	50000	cover	1	0	0.63716	659376	50000	1.0
+yelp_review_full	8	50000	cover	0	1	0.63834	659376	50000	1.0
+yelp_review_full	8	50000	cover	1	1	0.63768	659376	50000	1.0
+yelp_review_full	8	10000	cover	0	0	0.6281	139376	10000	1.0
+yelp_review_full	8	10000	cover	1	0	0.62858	139376	10000	1.0
+yelp_review_full	8	10000	cover	0	1	0.63586	139376	10000	1.0
+yelp_review_full	8	10000	cover	1	1	0.63598	139376	10000	1.0
+yelp_review_full	4	0		0	0	0.63968	7608471	1519819	1.0
+yelp_review_full	4	0		1	0	0.63862	7608471	1519819	1.0
+yelp_review_full	4	200000	cover	0	0	0.6393	1809376	200000	1.0
+yelp_review_full	4	200000	cover	1	0	0.6381	1809376	200000	1.0
+yelp_review_full	4	200000	cover	0	1	0.63904	1809376	200000	1.0
+yelp_review_full	4	200000	cover	1	1	0.63796	1809376	200000	1.0
+yelp_review_full	4	100000	cover	0	0	0.63928	909376	100000	1.0
+yelp_review_full	4	100000	cover	1	0	0.63804	909376	100000	1.0
+yelp_review_full	4	100000	cover	0	1	0.639	909376	100000	1.0
+yelp_review_full	4	100000	cover	1	1	0.6379	909376	100000	1.0
+yelp_review_full	4	50000	cover	0	0	0.63762	459376	50000	1.0
+yelp_review_full	4	50000	cover	1	0	0.63708	459376	50000	1.0
+yelp_review_full	4	50000	cover	0	1	0.63832	459376	50000	1.0
+yelp_review_full	4	50000	cover	1	1	0.6376	459376	50000	1.0
+yelp_review_full	4	10000	cover	0	0	0.62902	99376	10000	1.0
+yelp_review_full	4	10000	cover	1	0	0.62864	99376	10000	1.0
+yelp_review_full	4	10000	cover	0	1	0.63546	99376	10000	1.0
+yelp_review_full	4	10000	cover	1	1	0.63588	99376	10000	1.0
+yelp_review_full	2	0		0	0	0.63694	4568833	1519819	1.0
+yelp_review_full	2	0		1	0	0.63718	4568833	1519819	1.0
+yelp_review_full	2	200000	cover	0	0	0.63858	1409376	200000	1.0
+yelp_review_full	2	200000	cover	1	0	0.63712	1409376	200000	1.0
+yelp_review_full	2	200000	cover	0	1	0.63656	1409376	200000	1.0
+yelp_review_full	2	200000	cover	1	1	0.636	1409376	200000	1.0
+yelp_review_full	2	100000	cover	0	0	0.63612	709376	100000	1.0
+yelp_review_full	2	100000	cover	1	0	0.63766	709376	100000	1.0
+yelp_review_full	2	100000	cover	0	1	0.63828	709376	100000	1.0
+yelp_review_full	2	100000	cover	1	1	0.63674	709376	100000	1.0
+yelp_review_full	2	50000	cover	0	0	0.63734	359376	50000	1.0
+yelp_review_full	2	50000	cover	1	0	0.63668	359376	50000	1.0
+yelp_review_full	2	50000	cover	0	1	0.63886	359376	50000	1.0
+yelp_review_full	2	50000	cover	1	1	0.63888	359376	50000	1.0
+yelp_review_full	2	10000	cover	0	0	0.62794	79376	10000	1.0
+yelp_review_full	2	10000	cover	1	0	0.62762	79376	10000	1.0
+yelp_review_full	2	10000	cover	0	1	0.63452	79376	10000	1.0
+yelp_review_full	2	10000	cover	1	1	0.63476	79376	10000	1.0
